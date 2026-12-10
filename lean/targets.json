@@ -24,6 +24,30 @@
           "value": "这两个算子决定即插即用图像重建迭代的收敛性。定理 1.1 在给定的 Perron 正性条件与本原性下给出一个共同的正稳定区间。猜想追问在附加假设下，能否通过 $B$ 的谱半径给出显式端点 $2/\\varrho(B)$。"
         }
       },
+      "review": {
+        "boundary_cases": "Both step endpoints are excluded. Nonzero symmetric PSD B has positive spectral radius. The nonsymmetry hypothesis makes the one-dimensional instance vacuous, and the inequality on Be includes equality.",
+        "correspondence": {
+          "conclusion": "The target requires both strict spectral-radius bounds at every step in the open interval and explicitly requires that I plus tB be invertible at that step.",
+          "correspondence": "Each manuscript clause matches a Lean fragment. Positive semidefiniteness and positive t imply the IsUnit conjunct, so requiring it alongside the two stability bounds preserves the source assertion.",
+          "definitions": "Fin n indexes the real square matrices and vectors. The matrix identity and the all-ones vector are both represented by 1 at their respective types. The real spectral radius uses complexification.",
+          "hypotheses": "The target requires a nonsymmetric primitive row-stochastic W and a nonzero symmetric positive semidefinite B. It also includes the normalized positive stationary left vector and the two stated inequalities involving Be.",
+          "reviewer": "site-review-oWtmIROotLTc18aInp99TxWdSxRxCNQ1_SDtkGIw06w",
+          "scope": "The target is the universal simultaneous stability conjecture in the nonsymmetric setting of p. 4. Problem 1.1 and the application-specific questions have separate quantifiers or hypotheses.",
+          "source_statement": "In arXiv:2509.06715v1, Section 1 defines the operators on p. 1 and states the conjecture on p. 4 under the preceding nonsymmetry convention."
+        },
+        "dependencies": "Mathlib provides row stochasticity, primitivity, positive semidefiniteness, the matrix inverse, and the spectral radius. The source assumes a genuine inverse in equation (2), and PSD guarantees it in the target domain.",
+        "domains": "The dimension is a positive natural number. Matrices W and B, the normalized left vector pi, and the parameter t are real. Eigenvalues used for the radius are complex.",
+        "evidence": {
+          "audit_sha256": "95aa6da2239ef7cfd78372345637bbcbec4813a7274dab5808a1194ade49eb09",
+          "owner_pull_request": 1,
+          "proposal_sha256": "03f9e0c232fce853b04eb0f7c60e6e5d0b7ca542fb1e52cb492a266d4a6383d0"
+        },
+        "nonvacuity": "The pinned upstream evidence supplies admissible matrices of order four with Be equal to e, radius B equal to one, and the permitted interior step 9/5.",
+        "preparer": "site-publication-52a3f5b8283411e9fbb1ad28ccce92c233195963",
+        "reviewer": "site-review-oWtmIROotLTc18aInp99TxWdSxRxCNQ1_SDtkGIw06w",
+        "source_sha256": "902b7d04fa3218dc2b93eff9c11207ec761f19ac028879f3da6e3123b49d0dfd",
+        "target_digest": "484329d9b3e08e83b3b70d8abfa4a634e8779122772c6598fee7c5900c405a83"
+      },
       "source": {
         "authors": [
           "Debraj Banerjee",
@@ -35,7 +59,7 @@
         "revision": "52a3f5b8283411e9fbb1ad28ccce92c233195963",
         "sha256": "902b7d04fa3218dc2b93eff9c11207ec761f19ac028879f3da6e3123b49d0dfd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "484329d9b3e08e83b3b70d8abfa4a634e8779122772c6598fee7c5900c405a83"
     }
   }
