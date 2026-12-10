@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-034353-19FC-BanerjeeChaudhurySimultaneousSchurStability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For matrices satisfying the assumptions below, define\n$$\nP(t)=W(I-tB),\\qquad R(t)=I-W+(I+tB)^{-1}(2W-I).\n$$\nFor $t>0$, the matrix $I+tB$ is positive definite and hence invertible. The conjecture asserts that for every such choice of $n,W,B,\\pi$ and every real $t$ with $0<t<2/\\varrho(B)$, both operators are Schur stable.\n$$\n\\varrho(P(t))<1\\qquad\\text{and}\\qquad\\varrho(R(t))<1.\n$$",
+          "title": "Banerjee–Chaudhury Conjecture 1.1 on simultaneous Schur stability of image reconstruction operators",
+          "value": "The two operators govern convergence in plug-and-play image reconstruction. Theorem 1.1 gives a positive common stability interval under the stated Perron positivity condition and primitivity. The conjecture asks whether the spectral radius of $B$ gives the explicit endpoint $2/\\varrho(B)$ under the additional hypotheses."
+        },
+        "zh": {
+          "statement": "对满足下列假设的矩阵，定义\n$$\nP(t)=W(I-tB),\\qquad R(t)=I-W+(I+tB)^{-1}(2W-I).\n$$\n当 $t>0$ 时，$I+tB$ 正定，因而可逆。猜想断言，对所有满足假设的 $n,W,B,\\pi$ 以及每个满足 $0<t<2/\\varrho(B)$ 的实数 $t$，两个算子都舒尔稳定，即\n$$\n\\varrho(P(t))<1\\qquad\\text{且}\\qquad\\varrho(R(t))<1.\n$$",
+          "title": "图像重建算子的同时舒尔稳定性（Banerjee–Chaudhury 猜想 1.1）",
+          "value": "这两个算子决定即插即用图像重建迭代的收敛性。定理 1.1 在给定的 Perron 正性条件与本原性下给出一个共同的正稳定区间。猜想追问在附加假设下，能否通过 $B$ 的谱半径给出显式端点 $2/\\varrho(B)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Debraj Banerjee",
+          "Kunal N. Chaudhury"
+        ],
+        "locator": "§1, p. 4, Conjecture 1.1 and the preceding nonsymmetry convention. The spectral radius, Schur stability, and Eqs. (1)–(2) are on p. 1.",
+        "path": "README.md",
+        "prior_credit": "Banerjee and Chaudhury prove existence of a common interval in Theorem 1.1 and establish the explicit interval under the separate hypotheses of Theorem 1.3 and Propositions 1.1–1.2. At the fixed revision, TrureTuring refutes the joint assertion by exhibiting admissible real matrices of order four for which P(9/5) has eigenvalue 27/25 and the proposed upper bound is 2.",
+        "revision": "52a3f5b8283411e9fbb1ad28ccce92c233195963",
+        "sha256": "902b7d04fa3218dc2b93eff9c11207ec761f19ac028879f3da6e3123b49d0dfd"
+      },
+      "state": "preparing",
+      "target_digest": "484329d9b3e08e83b3b70d8abfa4a634e8779122772c6598fee7c5900c405a83"
+    }
+  }
 }
