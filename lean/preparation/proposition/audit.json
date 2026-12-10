@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is excluded. In dimension one every real square W is symmetric, so the admissibility premise is false there.",
+      "clause": "ambient-dimension",
+      "conclusion": "The same dimension is used consistently for the inputs and the two operators in the conclusion.",
+      "definitions": "Fin n indexes both axes. The numeral 1 denotes the matrix identity or the constant-one vector according to its type.",
+      "dependencies": "Mathlib supplies Fin n, real square matrices and pointwise vector numerals for the definitions in the frozen target.",
+      "hypotheses": "The condition 0 < n is equivalent to the manuscript condition n ≥ 1 for the integer dimension.",
+      "nonvacuity": "The fixed declaration uses dimension four for an admissible instance, establishing that the domain contains examples.",
+      "quantifiers": "The paper reasons in an arbitrary fixed positive dimension, and Lean binds every such natural n before the real matrix and vector arguments.",
+      "scope_and_credit": "The domain and conventions for I and e come from Banerjee and Chaudhury on p. 1 of arXiv:2509.06715v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive W can have primitive exponent one. Symmetric W and stochastic matrices lacking a strictly positive power are outside this clause.",
+      "clause": "stochastic-and-primitive",
+      "conclusion": "The whole universal assertion, including both stability bounds, applies once the matrix hypotheses and step premises hold.",
+      "definitions": "Row stochasticity is entrywise nonnegativity and We = e. Primitivity requires a positive power with every entry strictly positive.",
+      "dependencies": "The Mathlib rowStochastic and IsPrimitive predicates give the entrywise and power conditions for real matrices.",
+      "hypotheses": "Admissible uses three conjuncts for nonsymmetry, row stochasticity and primitivity, retaining the preceding convention and the stated hypotheses.",
+      "nonvacuity": "The example in the fixed declaration has strictly positive entries, rows summing to one, and asymmetric entries.",
+      "quantifiers": "Every admissible real W is covered. Primitivity uses one positive exponent that works for all matrix entries.",
+      "scope_and_credit": "The stochastic and primitive definitions are on p. 1, and the nonsymmetry convention appears on p. 4 before Conjecture 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vectors with a zero component or with a sum other than one fail the premises. The positive normalization fixes the Perron vector uniquely.",
+      "clause": "normalized-left-perron-vector",
+      "conclusion": "The resulting stationary vector is the one used in the scalar positivity premise involving B, with eigenvalue one.",
+      "definitions": "The vecMul expression pi ᵥ* W is left multiplication by pi as a row vector. Summing its coordinates is pi transposed times e.",
+      "dependencies": "The correspondence relies on Perron–Frobenius for the primitive stochastic class and on Mathlib vecMul and finite sums for its predicate.",
+      "hypotheses": "Primitivity and row stochasticity ensure the positive normalized left Perron vector. The pointwise positivity is strict.",
+      "nonvacuity": "The fixed example supplies its positive stationary vector explicitly and certifies its normalization by exact rational arithmetic.",
+      "quantifiers": "Lean quantifies over real vectors pi and requires positivity at every index, the normalization and the stationary equation.",
+      "scope_and_credit": "The p. 1 Perron convention and the reference to the left eigenvector in the p. 4 conjecture are due to the paper authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A PSD matrix B may be singular. The zero matrix is excluded by the nonzero premise and the strict scalar inequality.",
+      "clause": "matrix-B",
+      "conclusion": "A nonzero PSD matrix has positive spectral radius, so the upper step endpoint is a positive real number.",
+      "definitions": "Real positive semidefiniteness uses a symmetric matrix with nonnegative quadratic form. B.IsSymm records the symmetry explicitly.",
+      "dependencies": "The target uses Mathlib IsSymm and PosSemidef, and positivity of the radius follows from the finite-dimensional spectral theorem.",
+      "hypotheses": "Nonzero B is part of the operator setup on p. 1 and also follows from positive pi transposed times Be in the conjecture.",
+      "nonvacuity": "The fixed example uses a nonzero real symmetric projection, which satisfies the stated semidefiniteness condition.",
+      "quantifiers": "Every matrix B of the fixed real square size is quantified, subject to the nonzero, symmetry and semidefiniteness premises.",
+      "scope_and_credit": "The conjecture on p. 4 states the PSD assumption. Its setup on p. 1 supplies the real nonzero matrix B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite radius makes the real conversion faithful, including in the case where the radius equals zero.",
+      "clause": "complex-spectral-radius",
+      "conclusion": "The same radius governs the interval endpoint for B and the strict Schur bounds for P and R.",
+      "definitions": "Entrywise complexification gives the complex matrix whose spectrum determines the largest modulus. The Lean value is converted to a real number.",
+      "dependencies": "Mathlib calculates the radius in the complex matrix algebra. The upstream radius_max lemma identifies the maximum using the complex spectrum.",
+      "hypotheses": "Positive finite dimension ensures that the complex matrix spectrum is nonempty and finite, with a finite spectral radius.",
+      "nonvacuity": "The fixed declaration records radius one for B and an eigenvalue 27/25 for P at its chosen step.",
+      "quantifiers": "The definition applies to any real square A of the given dimension, covering B and both iteration matrices.",
+      "scope_and_credit": "The paper defines the spectrum, spectral radius and the strict threshold for Schur stability together on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality in the componentwise comparison is permitted. Equality to zero in the scalar condition fails the premise.",
+      "clause": "two-Be-conditions",
+      "conclusion": "These are premises of the simultaneous Schur stability claim for each admissible pair of matrices and normalized vector.",
+      "definitions": "Matrix-vector multiplication by the all-ones vector gives Be. The dot product of pi with this vector is pi transposed times Be.",
+      "dependencies": "Mathlib provides matrix-vector multiplication and dotProduct. The scalar radius on the right is repeated at each coordinate because e is all ones.",
+      "hypotheses": "The componentwise upper bound is weak and the scalar positivity requirement is strict, in the directions displayed in the source.",
+      "nonvacuity": "For the fixed example Be equals e and the radius of B is one, so equality holds in each coordinate and the dot product equals one.",
+      "quantifiers": "The first conjunct tests every row coordinate of Be. The second uses the single real sum determined by the same pi and B.",
+      "scope_and_credit": "The authors state both inequalities in Conjecture 1.1 on p. 4. Their Example 1.1 drops the componentwise assumption.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t equal to zero the formulas give W, as stated on p. 2. The conjecture tests only positive t in its open interval.",
+      "clause": "operator-formulas",
+      "conclusion": "The spectra compared with one are those of the two matrices defined by equations (1) and (2).",
+      "definitions": "The formulas preserve the minus sign in P, the plus inside the inverse in R, and the order of both matrix products.",
+      "dependencies": "The formal expressions use real scalar multiplication, matrix arithmetic, the matrix identity, and the Mathlib inverse.",
+      "hypotheses": "The source defines R on the inverse domain of I plus tB. The target uses the operators at admissible parameter values.",
+      "nonvacuity": "Both operators are defined at the fixed step 9/5, where the upstream certification also supplies an explicit inverse.",
+      "quantifiers": "The same real t and the same matrices W and B are arguments to the two operators.",
+      "scope_and_credit": "Both operator definitions are from Banerjee and Chaudhury, Section 1, p. 1, equations (1) and (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The matrix is invertible even if B is singular. At zero the sum is the identity, and the stability quantifier excludes zero.",
+      "clause": "genuine-inverse",
+      "conclusion": "The explicit unit conjunct follows from the existing premises and preserves the original stability claim on the genuine inverse domain.",
+      "definitions": "IsUnit records the existence of a genuine inverse of the matrix I plus tB used in the expression for R.",
+      "dependencies": "The argument uses positive definiteness of the identity plus a PSD matrix and the implication from positive definiteness to invertibility.",
+      "hypotheses": "Positive scalar multiplication preserves the PSD property of B. Adding the identity gives a positive definite matrix.",
+      "nonvacuity": "The upstream evidence gives an explicit inverse for its witness at t equal to 9/5, so the counterexample lies on the inverse domain.",
+      "quantifiers": "The unit requirement holds for every positive t and every admissible B, hence at every step quantified in the conjecture.",
+      "scope_and_credit": "The inverse assumption comes from equation (2) on p. 1. The frozen manuscript spells out its consequence under the p. 4 hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict comparisons exclude zero and the proposed endpoint. There is no closed-interval endpoint assertion.",
+      "clause": "universal-open-step-interval",
+      "conclusion": "The conjunction is required at every interior step in the proposed interval, which fixes the quantitative conjecture.",
+      "definitions": "The quotient 2 divided by the radius of B is the proposed right endpoint shared by both operator claims.",
+      "dependencies": "The interval uses real order and real division, with the radius defined by entrywise complexification and real conversion.",
+      "hypotheses": "The zero lower bound and the upper bound are strict. The denominator is positive for the admissible nonzero PSD B.",
+      "nonvacuity": "At the pinned witness the radius of B is one and the chosen step 9/5 lies strictly between zero and two.",
+      "quantifiers": "For each admissible choice of inputs, Lean universally quantifies a real t and applies both strict bounds as implications.",
+      "scope_and_credit": "The explicit endpoint belongs to Conjecture 1.1 on p. 4. Theorem 1.1 on p. 2 supplies existence of a positive common interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A radius equal to one fails Schur stability. A single permitted step in an admissible instance that violates either conjunct refutes the assertion.",
+      "clause": "simultaneous-schur-stability",
+      "conclusion": "Lean states the affirmative conjecture as a conjunction of strict bounds. The upstream disproof refutes that whole universally quantified proposition through its first bound.",
+      "definitions": "A matrix is Schur stable when the largest modulus of its complex eigenvalues is strictly below one.",
+      "dependencies": "The correspondence uses the operator and radius definitions. The formal refutation uses a certified eigenpair and the spectral-radius lower bound it implies.",
+      "hypotheses": "The inequalities are the conclusion under the full admissibility and interval premises, with the inverse domain guaranteed as above.",
+      "nonvacuity": "The upstream witness yields radius of P at least 27/25 at an interior step, providing the failure of the first conjunct.",
+      "quantifiers": "The two inequalities are conjoined for each admissible input and each interior real step, so they concern the same matrices and parameter.",
+      "scope_and_credit": "Banerjee and Chaudhury asserted both requirements in Conjecture 1.1. TrureTuring supplies the later refutation in the fixed Lean declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "03f9e0c232fce853b04eb0f7c60e6e5d0b7ca542fb1e52cb492a266d4a6383d0",
+  "repository": "lean4human/L4H-20261210-034353-19FC-BanerjeeChaudhurySimultaneousSchurStability",
+  "reviewer_operation": "site-review-oWtmIROotLTc18aInp99TxWdSxRxCNQ1_SDtkGIw06w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target account for the ambient dimension, identity, all-ones vector, complex spectral radius, and equations (1) and (2) on p. 1. They also retain the nonsymmetry convention and every hypothesis and stability conclusion of Conjecture 1.1 on p. 4. Positivity of t and positive semidefiniteness of B make the inverse condition automatic. The conjecture remains a universally quantified positive statement whose full negation is addressed by the separate pinned TrureTuring result.",
+  "source_digest": "902b7d04fa3218dc2b93eff9c11207ec761f19ac028879f3da6e3123b49d0dfd",
+  "target_id": "proposition"
+}

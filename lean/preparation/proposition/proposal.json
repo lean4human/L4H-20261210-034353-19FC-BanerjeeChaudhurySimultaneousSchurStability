@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ be an integer, $I$ the $n\\times n$ identity matrix, and $e\\in\\mathbb R^n$ the all-ones vector.",
+      "id": "ambient-dimension",
+      "lean_fragment": "∀ (n : ℕ), 0 < n → ∀ (W B : Matrix (Fin n) (Fin n) ℝ) (pi : Fin n → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $W\\in\\mathbb R^{n\\times n}$ be nonsymmetric and row-stochastic, so $W$ has nonnegative entries and $We=e$. Assume $W$ is primitive, meaning that some positive integer power of $W$ has strictly positive entries.",
+      "id": "stochastic-and-primitive",
+      "lean_fragment": "¬ W.IsSymm ∧ W ∈ rowStochastic ℝ (Fin n) ∧ W.IsPrimitive ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\pi$ for the normalized positive left Perron vector, so $\\pi^\\top W=\\pi^\\top$, $\\pi_i>0$ for every $i$, and $\\pi^\\top e=1$.",
+      "id": "normalized-left-perron-vector",
+      "lean_fragment": "(∀ i, 0 < pi i) ∧ (∑ i, pi i) = 1 ∧ pi ᵥ* W = pi ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B\\in\\mathbb R^{n\\times n}$ be nonzero, symmetric, and positive semidefinite.",
+      "id": "matrix-B",
+      "lean_fragment": "B ≠ 0 ∧ B.IsSymm ∧ B.PosSemidef ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a square matrix $A$ of order $n$, let $\\varrho(A)=\\max_{\\lambda\\in\\sigma_{\\mathbb C}(A)}|\\lambda|$ be its spectral radius, computed from its complex eigenvalues.",
+      "id": "complex-spectral-radius",
+      "lean_fragment": "(spectralRadius ℂ (A.map (algebraMap ℝ ℂ))).toReal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that $Be\\le \\varrho(B)e$ componentwise and that $\\pi^\\top Be>0$.",
+      "id": "two-Be-conditions",
+      "lean_fragment": "(∀ i, (B *ᵥ 1) i ≤ BanerjeeChaudhury2025.rho B) ∧ 0 < dotProduct pi (B *ᵥ 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P(t)=W(I-tB),\\qquad R(t)=I-W+(I+tB)^{-1}(2W-I).",
+      "id": "operator-formulas",
+      "lean_fragment": "W * (1 - t • B)\n\nnoncomputable def BanerjeeChaudhury2025.R {n : ℕ}\n    (W B : Matrix (Fin n) (Fin n) ℝ) (t : ℝ) :=\n  1 - W + (1 + t • B)⁻¹ * (2 • W - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $t>0$, the matrix $I+tB$ is positive definite and hence invertible.",
+      "id": "genuine-inverse",
+      "lean_fragment": "IsUnit (1 + t • B) ∧ BanerjeeChaudhury2025.rho (BanerjeeChaudhury2025.P W B t) < 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every such choice of $n,W,B,\\pi$ and every real $t$ with $0<t<2/\\varrho(B)$, both operators are Schur stable.",
+      "id": "universal-open-step-interval",
+      "lean_fragment": "∀ t : ℝ, 0 < t → t < 2 / BanerjeeChaudhury2025.rho B →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\varrho(P(t))<1\\qquad\\text{and}\\qquad\\varrho(R(t))<1.",
+      "id": "simultaneous-schur-stability",
+      "lean_fragment": "BanerjeeChaudhury2025.rho (BanerjeeChaudhury2025.P W B t) < 1 ∧\n          BanerjeeChaudhury2025.rho (BanerjeeChaudhury2025.R W B t) < 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-52a3f5b8283411e9fbb1ad28ccce92c233195963",
+  "reading": {
+    "en": {
+      "contribution": "The manuscript states the universal conjecture over the original real matrices and explicitly records the inverse domain for R. TrureTuring independently refutes the joint conclusion through P in dimension four.",
+      "credit": "Debraj Banerjee and Kunal N. Chaudhury proposed Conjecture 1.1 in arXiv:2509.06715v1 on 8 September 2025. Their Theorem 1.1 establishes existence of a small common interval. The fixed TrureTuring declaration supplies the later formal refutation.",
+      "motivation": "The operators govern convergence in plug-and-play image reconstruction. An explicit common stability interval would supply a step-size guarantee from the PSD matrix B.",
+      "statement": "For matrices satisfying the assumptions below, define\n$$\nP(t)=W(I-tB),\\qquad R(t)=I-W+(I+tB)^{-1}(2W-I).\n$$\nFor $t>0$, the matrix $I+tB$ is positive definite and hence invertible. The conjecture asserts that for every such choice of $n,W,B,\\pi$ and every real $t$ with $0<t<2/\\varrho(B)$, both operators are Schur stable.\n$$\n\\varrho(P(t))<1\\qquad\\text{and}\\qquad\\varrho(R(t))<1.\n$$",
+      "title": "Banerjee–Chaudhury Conjecture 1.1 on simultaneous Schur stability of image reconstruction operators"
+    },
+    "zh": {
+      "contribution": "冻结稿按论文的实矩阵条件表述全称猜想，并明确 R 所用的逆存在。TrureTuring 给出四阶反例，通过 P 的不稳定性否证同时稳定的结论。",
+      "credit": "Debraj Banerjee 与 Kunal N. Chaudhury 于 2025 年 9 月 8 日在 arXiv:2509.06715v1 提出猜想 1.1。作者的定理 1.1 给出共同小步长区间的存在性。固定提交中的形式化否证归于 TrureTuring。",
+      "motivation": "两个算子的舒尔稳定性为即插即用图像重建提供收敛保证。若猜想成立，就可以用半正定矩阵 B 的谱半径给出共同的显式步长区间。",
+      "statement": "对满足下列假设的矩阵，定义\n$$\nP(t)=W(I-tB),\\qquad R(t)=I-W+(I+tB)^{-1}(2W-I).\n$$\n当 $t>0$ 时，$I+tB$ 正定，因而可逆。猜想断言，对所有满足假设的 $n,W,B,\\pi$ 以及每个满足 $0<t<2/\\varrho(B)$ 的实数 $t$，两个算子都舒尔稳定，即\n$$\n\\varrho(P(t))<1\\qquad\\text{且}\\qquad\\varrho(R(t))<1.\n$$",
+      "title": "图像重建算子的同时舒尔稳定性（Banerjee–Chaudhury 猜想 1.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-034353-19FC-BanerjeeChaudhurySimultaneousSchurStability",
+  "review_scope": {
+    "boundary_cases": "Both step endpoints are excluded. Nonzero symmetric PSD B has positive spectral radius. The nonsymmetry hypothesis makes the one-dimensional instance vacuous, and the inequality on Be includes equality.",
+    "correspondence": {
+      "conclusion": "The target requires both strict spectral-radius bounds at every step in the open interval and explicitly requires that I plus tB be invertible at that step.",
+      "correspondence": "Each manuscript clause matches a Lean fragment. Positive semidefiniteness and positive t imply the IsUnit conjunct, so requiring it alongside the two stability bounds preserves the source assertion.",
+      "definitions": "Fin n indexes the real square matrices and vectors. The matrix identity and the all-ones vector are both represented by 1 at their respective types. The real spectral radius uses complexification.",
+      "hypotheses": "The target requires a nonsymmetric primitive row-stochastic W and a nonzero symmetric positive semidefinite B. It also includes the normalized positive stationary left vector and the two stated inequalities involving Be.",
+      "reviewer": "site-review-oWtmIROotLTc18aInp99TxWdSxRxCNQ1_SDtkGIw06w",
+      "scope": "The target is the universal simultaneous stability conjecture in the nonsymmetric setting of p. 4. Problem 1.1 and the application-specific questions have separate quantifiers or hypotheses.",
+      "source_statement": "In arXiv:2509.06715v1, Section 1 defines the operators on p. 1 and states the conjecture on p. 4 under the preceding nonsymmetry convention."
+    },
+    "dependencies": "Mathlib provides row stochasticity, primitivity, positive semidefiniteness, the matrix inverse, and the spectral radius. The source assumes a genuine inverse in equation (2), and PSD guarantees it in the target domain.",
+    "domains": "The dimension is a positive natural number. Matrices W and B, the normalized left vector pi, and the parameter t are real. Eigenvalues used for the radius are complex.",
+    "nonvacuity": "The pinned upstream evidence supplies admissible matrices of order four with Be equal to e, radius B equal to one, and the permitted interior step 9/5.",
+    "preparer": "site-publication-52a3f5b8283411e9fbb1ad28ccce92c233195963",
+    "reviewer": "site-review-oWtmIROotLTc18aInp99TxWdSxRxCNQ1_SDtkGIw06w",
+    "source_sha256": "902b7d04fa3218dc2b93eff9c11207ec761f19ac028879f3da6e3123b49d0dfd",
+    "target_digest": "484329d9b3e08e83b3b70d8abfa4a634e8779122772c6598fee7c5900c405a83"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Debraj Banerjee",
+      "Kunal N. Chaudhury"
+    ],
+    "locator": "§1, p. 4, Conjecture 1.1 and the preceding nonsymmetry convention. The spectral radius, Schur stability, and Eqs. (1)–(2) are on p. 1.",
+    "path": "README.md",
+    "prior_credit": "Banerjee and Chaudhury prove existence of a common interval in Theorem 1.1 and establish the explicit interval under the separate hypotheses of Theorem 1.3 and Propositions 1.1–1.2. At the fixed revision, TrureTuring refutes the joint assertion by exhibiting admissible real matrices of order four for which P(9/5) has eigenvalue 27/25 and the proposed upper bound is 2.",
+    "revision": "52a3f5b8283411e9fbb1ad28ccce92c233195963",
+    "sha256": "902b7d04fa3218dc2b93eff9c11207ec761f19ac028879f3da6e3123b49d0dfd"
+  },
+  "source_digest": "902b7d04fa3218dc2b93eff9c11207ec761f19ac028879f3da6e3123b49d0dfd",
+  "sources": {
+    "README.md": {
+      "sha256": "902b7d04fa3218dc2b93eff9c11207ec761f19ac028879f3da6e3123b49d0dfd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ENNReal NNReal Matrix.Norms.Operator\n\n/-- Spectral radius after extending the matrix entries to the complex numbers. -/\nnoncomputable def BanerjeeChaudhury2025.rho {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n  (spectralRadius ℂ (A.map (algebraMap ℝ ℂ))).toReal\n\nnoncomputable def BanerjeeChaudhury2025.P {n : ℕ}\n    (W B : Matrix (Fin n) (Fin n) ℝ) (t : ℝ) :=\n  W * (1 - t • B)\n\nnoncomputable def BanerjeeChaudhury2025.R {n : ℕ}\n    (W B : Matrix (Fin n) (Fin n) ℝ) (t : ℝ) :=\n  1 - W + (1 + t • B)⁻¹ * (2 • W - 1)\n\ndef BanerjeeChaudhury2025.Admissible {n : ℕ}\n    (W B : Matrix (Fin n) (Fin n) ℝ) (pi : Fin n → ℝ) : Prop :=\n  ¬ W.IsSymm ∧ W ∈ rowStochastic ℝ (Fin n) ∧ W.IsPrimitive ∧\n  B ≠ 0 ∧ B.IsSymm ∧ B.PosSemidef ∧\n  (∀ i, 0 < pi i) ∧ (∑ i, pi i) = 1 ∧ pi ᵥ* W = pi ∧\n  (∀ i, (B *ᵥ 1) i ≤ BanerjeeChaudhury2025.rho B) ∧ 0 < dotProduct pi (B *ᵥ 1)\n\n/-- Conjecture 1.1 with invertibility stated explicitly for the second operator. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n → ∀ (W B : Matrix (Fin n) (Fin n) ℝ) (pi : Fin n → ℝ),\n    BanerjeeChaudhury2025.Admissible W B pi →\n      ∀ t : ℝ, 0 < t → t < 2 / BanerjeeChaudhury2025.rho B →\n        IsUnit (1 + t • B) ∧ BanerjeeChaudhury2025.rho (BanerjeeChaudhury2025.P W B t) < 1 ∧\n          BanerjeeChaudhury2025.rho (BanerjeeChaudhury2025.R W B t) < 1\n",
+    "state": "preparing",
+    "target_digest": "484329d9b3e08e83b3b70d8abfa4a634e8779122772c6598fee7c5900c405a83"
+  },
+  "target_id": "proposition"
+}
